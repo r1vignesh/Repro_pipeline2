@@ -65,7 +65,7 @@ def main() -> None:
         params = load_params()
         n_estimators = params['modelling']['n_estimators']
         max_depth = params['modelling']['max_depth']
-        train_data = load_train_data("data/interim/train_bow.csv")
+        train_data = load_train_data("data/interim/train_tfidf.csv")
         x_train = train_data.drop(columns=['sentiment']).values
         y_train = train_data['sentiment'].values
         model = train_model(x_train, y_train, n_estimators, max_depth)

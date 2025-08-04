@@ -2,6 +2,7 @@ import pandas as pd
 import pickle
 import json
 import logging
+import os
 from typing import Dict, Any
 from sklearn.metrics import accuracy_score, precision_score, recall_score, roc_auc_score
 
@@ -48,6 +49,7 @@ def evaluate_model(model: Any, X_test: Any, y_test: Any) -> Dict[str, float]:
 
 def save_metrics(metrics: Dict[str, float], output_path: str) -> None:
     try:
+        os.makedirs(os.path.dirname(output_path), exist_ok=True)
         with open(output_path, "w") as f:
             json.dump(metrics, f, indent=4)
         logging.info(f"Evaluation metrics saved to {output_path}")
@@ -58,9 +60,10 @@ def save_metrics(metrics: Dict[str, float], output_path: str) -> None:
 def main() -> None:
     try:
         model = load_model("models/random_forest_model.pkl")
-        test_data = load_test_data("data/interim/test_bow.csv")
+        test_data = load_test_data("data/interim/test_tfidf.csv")
         X_test = test_data.drop(columns=['sentiment']).values
         y_test = test_data['sentiment'].values
+        logging.info(f"X_test shape: {X_test.shape}, y_test shape: {y_test.shape}")
         metrics = evaluate_model(model, X_test, y_test)
         save_metrics(metrics, "reports/evaluation_metrics.json")
         logging.info("Model evaluation pipeline completed successfully.")

@@ -44,43 +44,43 @@ stages:
       md5: 7e9214ed333be88bfa1c3d2475204133
       size: 338400
   feature_engg:
-    cmd: python src\features\feature_engg.py
+    cmd: python src/features/feature_engg.py
     deps:
-    - path: data\processed\test.csv
+    - path: data/processed/test.csv
       hash: md5
       md5: edadc2b328531fd362d9db7d4838250b
       size: 227810
-    - path: data\processed\train.csv
+    - path: data/processed/train.csv
       hash: md5
       md5: 7e9214ed333be88bfa1c3d2475204133
       size: 338400
-    - path: src\features\feature_engg.py
+    - path: src/features/feature_engg.py
       hash: md5
-      md5: 05928557ba573e7a304b15f8787427d7
-      size: 3435
+      md5: e3b16b22ce30d0bf4719e85e50080ed3
+      size: 2975
     params:
       params.yaml:
         feature_engg.max_features: 1500
     outs:
-    - path: data\interim\test_bow.csv
+    - path: data/interim/test_tfidf.csv
       hash: md5
-      md5: 50b76ce414d8804f204bb6e51f4b7b80
-      size: 12465848
-    - path: data\interim\train_bow.csv
+      md5: e38a407f94366246fa45f1b160e78b3b
+      size: 25271843
+    - path: data/interim/train_tfidf.csv
       hash: md5
-      md5: 33bf32539b23e4ae06217d40e920a6d2
-      size: 18694070
+      md5: 71b501bb46a4a5ef0da7aca936b004c0
+      size: 37917831
   modelling:
     cmd: python src\models\modelling.py
     deps:
-    - path: data\interim\train_bow.csv
+    - path: data\interim\train_tfidf.csv
       hash: md5
-      md5: 33bf32539b23e4ae06217d40e920a6d2
-      size: 18694070
+      md5: 71b501bb46a4a5ef0da7aca936b004c0
+      size: 37917831
     - path: src\models\modelling.py
       hash: md5
-      md5: 2159a48236334c3d73f704b4b4177a6f
-      size: 2526
+      md5: e41468533db09b1f367d321a0f156a71
+      size: 2528
     params:
       params.yaml:
         modelling.max_depth: 30
@@ -88,25 +88,25 @@ stages:
     outs:
     - path: models\random_forest_model.pkl
       hash: md5
-      md5: 0221305b97e65d29ef4316a93d2a2c21
-      size: 6605209
+      md5: 664b9118cd6433966329471603d8aa16
+      size: 5977768
   model_evaluation:
     cmd: python src/models/model_evaluation.py
     deps:
-    - path: data/interim/test_bow.csv
+    - path: data/interim/test_tfidf.csv
       hash: md5
-      md5: 50b76ce414d8804f204bb6e51f4b7b80
-      size: 12465848
+      md5: e38a407f94366246fa45f1b160e78b3b
+      size: 25271843
     - path: models/random_forest_model.pkl
       hash: md5
-      md5: 0221305b97e65d29ef4316a93d2a2c21
-      size: 6605209
+      md5: 664b9118cd6433966329471603d8aa16
+      size: 5977768
     - path: src/models/model_evaluation.py
       hash: md5
-      md5: bc6ce6b533db5c32dcc0ff0f22c6e8de
-      size: 2526
+      md5: 3c216fd4125748103899da356f265058
+      size: 2690
     outs:
     - path: reports/evaluation_metrics.json
       hash: md5
-      md5: b9ae6c740aa79e96b4a5baf8d30df74f
+      md5: d657baa17399043a9750827a339372e1
       size: 149
